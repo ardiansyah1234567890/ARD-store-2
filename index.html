@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ARD store - Marketplace Akun Free Fire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">ARD store</div>
+      <div class="cart-icon" title="Keranjang" id="cartBtn">
+        🛒 <span id="cartCount">0</span>
+      </div>
+    </div>
+
+    <div class="container filters">
+      <input id="q" placeholder="Cari (judul / deskripsi / tag)" />
+      <select id="rankFilter"><option value="">Semua Rank</option><option>Grandmaster</option><option>Heroic</option><option>Diamond</option><option>Sultan</option></select>
+      <input id="minLv" type="number" placeholder="Min Lv" min="0" />
+      <input id="maxLv" type="number" placeholder="Max Lv" min="0" />
+      <input id="minPrice" type="number" placeholder="Harga Min (Rp)" />
+      <input id="maxPrice" type="number" placeholder="Harga Max (Rp)" />
+      <select id="sort"><option value="new">Terbaru</option><option value="price_asc">Harga termurah</option><option value="price_desc">Harga termahal</option></select>
+      <button id="resetBtn">Reset Filter</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="list" class="grid-4">
+      <!-- kartu akun rendered here -->
+    </section>
+  </main>
+
+  <!-- MODAL: detail akun (slideshow + tombol) -->
+  <div id="detailModal" class="modal">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeDetail">&times;</button>
+      <div class="modal-body">
+        <div class="detail-left">
+          <div class="slidewrap">
+            <img id="slideImg" src="" alt="gambar akun">
+          </div>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="slide-controls">
+            <button id="prevImg">Prev</button>
+            <button id="nextImg">Next</button>
+          </div>
+        </div>
+        <div class="detail-right">
+          <h2 id="detailTitle"></h2>
+          <div id="detailMeta" class="meta"></div>
+          <p id="detailDesc"></p>
+          <h3 id="detailPrice" class="price"></h3>
+
+          <div class="detail-actions">
+            <button id="addToCartBtn" class="btn orange">Masukkan Keranjang</button>
+            <button id="buyNowBtn" class="btn green">Beli sekarang</button>
+            <button id="chatBtn" class="btn wa">Tanya tentang akun ini</button>
+            <button id="closeBtn" class="btn">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KERANJANG SIDEPANEL -->
+  <aside id="cartPanel" class="cart-panel">
+    <h3>Keranjang</h3>
+    <ul id="cartList"></ul>
+    <div class="cart-actions">
+      <button id="checkoutBtn" class="btn green">Beli Sekarang</button>
+      <button id="emptyCartBtn" class="btn">Kosongkan</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
